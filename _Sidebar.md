@@ -2,8 +2,6 @@
 
 - TODO
 
-***
-
 ## [[Schemas]]
 
 * [[Argonodes]]
