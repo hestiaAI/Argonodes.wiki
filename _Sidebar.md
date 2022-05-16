@@ -1,13 +1,12 @@
-[[Home]]
+## Argonodes Wiki
 
-## Usage
+* [[Home]]
+* [[Glossary]]
+* [[How to find your data]]
+* [[How to add a data source|Template:Data source]]
+* [[How to add a scheme|Template:Scheme]]
 
-### Introduction
-
-1. [[Glossary]]
-2. [[How to find your data]]
-
-### Pipeline
+## Usage and pipeline
 
 1. [[Parsers]]: Preparation and conversion
 2. [[Nodes]]: Explore the data
@@ -27,3 +26,9 @@
 ### Known sources
 
 * [[GitHub]]
+
+## Ressources
+
+* [Technical reference](https://github.com/hestiaAI/Argonodes/tree/master/docs)
+* [Wiki](https://github.com/hestiaAI/Argonodes/wiki/)
+* [Examples](https://github.com/hestiaAI/Argonodes/tree/master/examples)
