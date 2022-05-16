@@ -29,6 +29,6 @@
 
 ## Ressources
 
-* [Technical reference](https://github.com/hestiaAI/Argonodes/tree/master/docs)
+* [Technical reference](https://hestiaai.github.io/Argonodes/)
 * [Wiki](https://github.com/hestiaAI/Argonodes/wiki/)
 * [Examples](https://github.com/hestiaAI/Argonodes/tree/master/examples)
