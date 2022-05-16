@@ -11,3 +11,8 @@ Welcome to the Argonodes wiki!
 ## Structure
 
 In the sidebar to the right, you can find all important pages of this wiki.
+
+* **Argonodes Wiki**: Useful quick links to start your journey.
+* **Usage and pipeline**: This is a "step-by-step" on how to use Argonodes.
+* **Schemas**: Everything related to schemas, and related existing models.
+* **Ressources**: Available ressources.
