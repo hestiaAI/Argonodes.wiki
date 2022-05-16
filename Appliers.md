@@ -36,9 +36,8 @@ In general, two helpers methods will be defined: a first helper `apply_to`, whic
 Finally, the `rec` parameter will allow you to choose whether to apply the function only to the Node passed as an argument, or to the Node passed as an argument and its children. In some cases, it makes no sense to have no recursion; it is sufficient to enforce recursion, for example:
 
 ```python
-
-    if not rec:
-        raise AssertionError("Cannot make that operation not recursively.")
+if not rec:
+    raise AssertionError("Cannot make that operation not recursively.")
 ```
 
 The Applier shouldn't return anything, so that chaining can be done (e.g., `tree.apply(foo).apply(bar)`).
@@ -79,3 +78,27 @@ class BaseApply:
 ```
 
 For the most part, it is sufficient to define a call dunder, with the same behaviour as described for [#functions](functions). It is also good practice to protect the data retrieved from the Node (in the example given, `self.data`) with overloaded getters/setters.
+
+## Usage example
+
+```python
+from argonodes.nodes import Tree
+from argonodes.applies import DistinctValues
+
+json_data = ...
+tree = Tree(json_data)
+
+distinct_values = DistinctValues()
+```
+
+then:
+
+```python
+tree.apply(distinct_values)
+```
+
+or (if the Applier is an object like in this case):
+
+```python
+distinct_values(tree)
+```
