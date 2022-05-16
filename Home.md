@@ -4,7 +4,7 @@ Welcome to the Argonodes wiki!
 
 ## Resources
 
-* [Technical reference](https://github.com/hestiaAI/Argonodes/tree/master/docs): Descriptions of all available classes, modules, methods and arguments. It is either available directly on the repo, or on Read the Docs (Soon).
+* [Technical reference](https://github.com/hestiaAI/Argonodes/tree/master/docs): Descriptions of all available classes, modules, methods and arguments. It is either available directly on the repo, or [online](https://hestiaai.github.io/Argonodes/).
 * [Wiki](https://github.com/hestiaAI/Argonodes/wiki/): Contains both explanations for how the package works, and schemas for structured data.
 * [Examples](https://github.com/hestiaAI/Argonodes/tree/master/examples): Several ready-to-use examples for that package.
 
