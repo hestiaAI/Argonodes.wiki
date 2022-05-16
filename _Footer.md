@@ -1,1 +1,0 @@
-[[Parsers]] --> [[Nodes]] --> [[Appliers]] --> [[Models]] --> [[Filters]] --> [[Exporters]]
