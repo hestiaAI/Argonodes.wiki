@@ -15,7 +15,7 @@
 5. [[Filters]]: Filter and refine
 6. [[Exporters]]: Save your hard work!
 
-## [[Schemas]]
+## Schemas
 
 ### Argonodes
 
