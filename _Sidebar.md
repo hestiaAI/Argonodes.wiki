@@ -2,7 +2,7 @@
 
 * [[Home]]
 * [[Glossary]]
-* [[How to find your data]]
+* [[How to find raw data]]
 * [[How to add a data source|Template:Data source]]
 * [[How to add a scheme|Template:Scheme]]
 
