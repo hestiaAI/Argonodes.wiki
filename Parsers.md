@@ -4,7 +4,17 @@ Parsers are tools for converting data sources into a JSON format, usable by Argo
 
 Basically, Parsers should implement the dunder `__call__`, that takes into account a parameter `data_in`, which corresponds to, well, the data to parse. That data may be either a string, or a File object.
 
-## Example: a dummy Parser
+## Usage example
+
+```python
+from argonodes.Parsers import JSONParser
+
+data = ...
+parser = JSONParser()
+json_data = parser(data)
+```
+
+## A dummy Parser
 
 ```python
 class JSONParser(Parser):
@@ -19,16 +29,4 @@ class JSONParser(Parser):
                 return json.load(data_in)
             except ValueError:
                 raise ValueError("This is not a correct JSON file.")
-```
-
-### Usage
-
-```python
-from argonodes.Parsers import JSONParser
-
-data = ...
-parser = JSONParser()
-json_data = parser(data)
-
-assert data == json_data
 ```
