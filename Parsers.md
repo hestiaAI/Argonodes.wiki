@@ -7,7 +7,7 @@ Basically, Parsers should implement the dunder `__call__`, that takes into accou
 ## Usage example
 
 ```python
-from argonodes.Parsers import JSONParser
+from argonodes.parsers import JSONParser
 
 data = ...
 parser = JSONParser()
