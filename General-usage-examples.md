@@ -40,7 +40,7 @@ tree.apply(distinct_values)
 ```python
 from argonodes.models import Model
 
-model = Model(name="My model", traversal=tree.traversal)
+model = Model(name="My model", tree=tree)
 ```
 
 ### [[Filter|Filters]] the Model
