@@ -8,6 +8,7 @@
 
 ## Usage and pipeline
 
+0. [[General usage examples]]
 1. [[Parsers]]: Preparation and conversion
 2. [[Nodes]]: Explore the data
 3. [[Appliers]]: Enhance the data
