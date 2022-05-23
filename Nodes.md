@@ -2,7 +2,7 @@ Nodes are the building block of the whole pipeline to augment data with semantic
 
 ## What is a Node
 
-Un Node correspond en gros à un des accesseurs des données JSON passées en paramètre, à savoir, une paire path/data. De plus, les Nodes peuvent contenir des sous-nodes, appelés children, afin de former une structure en arbre.
+A Node corresponds roughly to one of the accessors of the JSON data passed in parameter, namely, a path/data pair. In addition, Nodes can contain sub-nodes, called children, to form a tree structure.
 
 > Note: Tree is a special node with the automatic name "$" and the automatic type "Root". Useful for quickly creating trees!
 
