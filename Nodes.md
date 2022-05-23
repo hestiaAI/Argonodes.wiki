@@ -17,7 +17,11 @@ Nodes contain default attributes, generated at initialization, and immutable:
 
 > Note: Nodes can be of type NodeList or NodeDict, to differentiate them even more explicitly from root (Tree) or leaf Nodes!
 
-In addition to the immutable attributes described above, Nodes can contain other arbitrary attributes. In particular, at initialization, Nodes get the following attributes free of charge:
+In addition to the immutable attributes described above, Nodes can contain other arbitrary attributes.
+
+> Note: More on the [[attributes|Attributes]] workflow.
+
+In particular, at initialization, Nodes get the following attributes free of charge:
 
 * `descriptiveType`: A URI to describe (in a semantic sense) the type of `data`.
 * `unique`: Whether the Node is unique (a single path in the whole Tree) or not.
