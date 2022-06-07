@@ -83,7 +83,7 @@ For the most part, it is sufficient to define a call dunder, with the same behav
 
 ```python
 from argonodes.nodes import Tree
-from argonodes.applies import DistinctValues
+from argonodes.appliers import DistinctValues
 
 json_data = ...
 tree = Tree(json_data)
