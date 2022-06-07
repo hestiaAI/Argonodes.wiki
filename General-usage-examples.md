@@ -27,7 +27,7 @@ tree = Tree(json_data)
 
 ### [[Play|Appliers]] with the Tree
 ```python
-from argonodes.applies import DistinctValues
+from argonodes.appliers import DistinctValues
 
 distinct_values = DistinctValues()
 
