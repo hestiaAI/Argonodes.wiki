@@ -4,7 +4,7 @@ Models are an abstraction of data sources. They aim to describe, complete, and e
 
 A Model is an abstraction of a data source. It is roughly composed of two important elements:
 
-* `traversal`: Contains all the information associated with the paths (accessors) of the data source.
+* `traversal`: Contains all the information associated with the paths (accessors) of the data source. cf. [[Attributes]].
 * `context`: Provides additional information allowing the computer to interpret the rest of the data with more clarity and depth.
 
 In addition, additional information can be brought to a Model:
