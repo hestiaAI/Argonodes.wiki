@@ -34,17 +34,19 @@ The semantic sources to use are, in this order
 
 To begin with, it is recommended to start by exploring the surface of the file(s) to be completed with semantics, to visualise the whole and to have a vague idea of the work to be done. In particular, some datasets contain "meta fields" that are actually redundant, and so time can be saved by not adding the same semantics twice.
 
-we wish to define granularity as the highest possible level of precision, outside the basic type, by privileging already existing semantics - to facilitate interoperability. Semantics are chosen as narrowly as possible, in the idea that it is possible to go up the ontology hierarchy if the concept is too narrow for the purpose, but the reverse is not true.
+### Descriptive type
+
+We wish to define granularity as the highest possible level of precision, outside the basic type, by privileging already existing semantics - to facilitate interoperability. Semantics are chosen as narrowly as possible, in the idea that it is possible to go up the ontology hierarchy if the concept is too narrow for the purpose, but the reverse is not true.
 
 > Taking the example of the Twitter user ID, the lowest level of granularity is "int" (because it is an integer), and the highest level is [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552).
 
-### Absence of a higher level
+#### Absence of a higher level
 
 If, when adding semantics, a higher level is not available, it is left to the person making the addition to judge whether it is necessary to create [^1] a new one, or not.
 
 > If we take the Twitter user ID example again, and assume that [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552) does not exist, it is not necessarily useful to have the extra information of "this is a Twitter ID specifically" - the level directly below, namely [numeric ID](https://www.wikidata.org/wiki/Q93868746), should suffice in most cases.
 
-### Definition not compatible in a given context
+#### Definition not compatible in a given context
 
 If, when adding semantics, a definition does not match the need, one should first look in other places for a corresponding definition, otherwise, it is left to the person making the addition to judge whether it is necessary to create[^1] a new one, or not.
 
@@ -54,4 +56,4 @@ Important note: you should always give a context when building a model (you can 
 
 [^1]: https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source
 
-
+balbalbala
