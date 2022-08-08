@@ -3,6 +3,7 @@
 * [[Home]]
 * [[Glossary]]
 * [[How to find raw data]]
+* [[Methodology]]
 * [[How to add a data source|Template:Data source]]
 * [[How to add a scheme|Template:Scheme]]
 
