@@ -42,26 +42,48 @@ In general, you should not hesitate to use the "none" when in doubt, rather than
 
 We wish to define granularity as the highest possible level of precision, outside the basic type, by privileging already existing semantics - to facilitate interoperability. Semantics are chosen as narrowly as possible, in the idea that it is possible to go up the ontology hierarchy if the concept is too narrow for the purpose, but the reverse is not true.
 
-> Taking the example of the Twitter user ID, the lowest level of granularity is "int" (because it is an integer), and the highest level is [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552).
+> 👩‍🏫 Taking the example of the Twitter user ID, the lowest level of granularity is "int" (because it is an integer), and the highest level is [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552).
 
 #### Absence of a higher level
 
 If, when adding semantics, a higher level is not available, it is left to the person making the addition to judge whether it is necessary to [create](https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source) a new one, or not.
 
-> If we take the Twitter user ID example again, and assume that [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552) does not exist, it is not necessarily useful to have the extra information of "this is a Twitter ID specifically" - the level directly below, namely [numeric ID](https://www.wikidata.org/wiki/Q93868746), should suffice in most cases.
+> 👩‍🏫 If we take the Twitter user ID example again, and assume that [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552) does not exist, it is not necessarily useful to have the extra information of "this is a Twitter ID specifically" - the level directly below, namely [numeric ID](https://www.wikidata.org/wiki/Q93868746), should suffice in most cases.
 
 #### Definition not compatible in a given context
 
 If, when adding semantics, a definition does not match the need, one should first look in other places for a corresponding definition, otherwise, it is left to the person making the addition to judge whether it is necessary to [create](https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source) a new one, or not.
 
-> Again with the Twitter user ID example, there are two identifier definitions, one from [Schema.org](https://schema.org/identifier), and one from [WikiData](https://www.wikidata.org/wiki/Q93868746). When building the model, a selection can be made according to the needs.
+> 👩‍🏫 Again with the Twitter user ID example, there are two identifier definitions, one from [Schema.org](https://schema.org/identifier), and one from [WikiData](https://www.wikidata.org/wiki/Q93868746). When building the model, a selection can be made according to the needs.
 
-Important note: you should always give a context when building a model (you can think of it as a "[namespace](https://en.wikipedia.org/wiki/Namespace)" like in programming), which allows you to say which definition you are using.
+> 📓 Note: you should always give a context when building a model (you can think of it as a "[namespace](https://en.wikipedia.org/wiki/Namespace)" like in programming), which allows you to say which definition you are using.
 
 #### Collapsing path
 
 If an element is not useful for a Model and can be safely ignored, then it is possible to put "N/A" in place of a URI. This will indicate in the Model that the explored node is not useful and/or not used.
 
-> In Twitter, the files are created so that some contain lists which contain objects which contain lists (etc.), but only the last path is actually useful. Thus, it is not useful to tag each intermediate step as "list" or as "dict", and one can tag them as "N/A".
+> 👩‍🏫 In Twitter, the files are created so that some contain lists which contain objects which contain lists (etc.), but only the last path is actually useful. Thus, it is not useful to tag each intermediate step as "list" or as "dict", and one can tag them as "N/A".
 
-### 
+### Description
+
+It is easy to think, especially as a developer, that a human, non-formal description of values is not useful. Nevertheless :
+* To follow the Argonodes philosophy, we want as many people as possible to benefit from the knowledge produced by the tool.
+* Sometimes semantics alone is not enough, and adding context for humans can be very useful.
+
+Thus, it is requested to systematically add a human-readable description of the content of the fields, to facilitate their recognition later on. Note also that additional details, such as exploration paths or value details, can be added in the description field.
+
+> 👩‍🏫 For the Twitter example, some descriptions are already provided when the data is exported - so it is easy to add descriptions.
+
+### Regex
+
+Regexes are particularly important when creating Models for specific fields, but can sometimes safely be ignored for other, less stringent fields. It is however recommended, if time and knowledge permit, to at least add a regex to specify the type of field, ideally its length, and if possible its limitations.
+
+In particular, when a field proposes to put a date, we expressly ask to indicate the date formatting, to save time when using the Models. An automatic date recognition can be used in the analysis step with the corresponding [[Applier]].
+
+> 👩‍🏫 For Twitter, we know that a Tweet will contain text, but the specifications are actually a little more subtle and [precise](https://github.com/twitter/twitter-text/blob/master/rb/lib/twitter-text/regex.rb). Here, we simply propose to put in regex `^.{1,280}$`.
+
+> 📓 Note: There is the [FoundRegex](https://hestiaai.github.io/Argonodes/modules/appliers.html#argonodes.appliers.FoundRegex), handy for assisting in the detection of regexes in the exploration phase.
+
+### Unique, Default, Choices
+
+These fields are particular in the sense that it is possible to prove them false with a [counterexample](https://en.wikipedia.org/wiki/Counterexample), but it is difficult to prove them right with a generality. Therefore, they should be added with caution, only when there are enough data points, and otherwise put "none".
