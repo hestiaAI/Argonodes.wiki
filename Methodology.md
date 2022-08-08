@@ -1,5 +1,7 @@
 > This methodology assumes a preliminary knowledge of the tool and the terms.
 
+> 📓 Note: This methodology is constantly evolving, and is discussed [internally at Hestia](https://github.com/hestiaAI/internal-discussions/discussions/35). Do not hesitate to give feedback if necessary
+
 One of the recurring questions regarding the addition of data semantics is the granularity used. The problem is, at what point do you want to specify what the data is.
 
 For example, if you take a Twitter user ID, how do you define it? As a [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552)? As a [numeric ID](https://www.wikidata.org/wiki/Q93868746)? As an [identifier](https://www.wikidata.org/wiki/Q853614)? As an [int](https://www.wikidata.org/wiki/Q729138)?
