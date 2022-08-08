@@ -34,6 +34,10 @@ The semantic sources to use are, in this order
 
 To begin with, it is recommended to start by exploring the surface of the file(s) to be completed with semantics, to visualise the whole and to have a vague idea of the work to be done. In particular, some datasets contain "meta fields" that are actually redundant, and so time can be saved by not adding the same semantics twice.
 
+It is very important to consider the power of "N/A" when adding information. Indeed, the "N/A" actively means to any person or machine using the Models "I can totally ignore this field as it will not be useful to me". For example, when exporting Models to Argonodes, a "N/A" in `descriptiveType` will tell the tool that it can collapse the path between two nodes, to optimise the Model.
+
+In general, you should not hesitate to use the "none" when in doubt, rather than incorrectly tagging or ignoring information.
+
 ### Descriptive type
 
 We wish to define granularity as the highest possible level of precision, outside the basic type, by privileging already existing semantics - to facilitate interoperability. Semantics are chosen as narrowly as possible, in the idea that it is possible to go up the ontology hierarchy if the concept is too narrow for the purpose, but the reverse is not true.
@@ -42,18 +46,22 @@ We wish to define granularity as the highest possible level of precision, outsid
 
 #### Absence of a higher level
 
-If, when adding semantics, a higher level is not available, it is left to the person making the addition to judge whether it is necessary to create [^1] a new one, or not.
+If, when adding semantics, a higher level is not available, it is left to the person making the addition to judge whether it is necessary to [create](https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source) a new one, or not.
 
 > If we take the Twitter user ID example again, and assume that [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552) does not exist, it is not necessarily useful to have the extra information of "this is a Twitter ID specifically" - the level directly below, namely [numeric ID](https://www.wikidata.org/wiki/Q93868746), should suffice in most cases.
 
 #### Definition not compatible in a given context
 
-If, when adding semantics, a definition does not match the need, one should first look in other places for a corresponding definition, otherwise, it is left to the person making the addition to judge whether it is necessary to create[^1] a new one, or not.
+If, when adding semantics, a definition does not match the need, one should first look in other places for a corresponding definition, otherwise, it is left to the person making the addition to judge whether it is necessary to [create](https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source) a new one, or not.
 
 > Again with the Twitter user ID example, there are two identifier definitions, one from [Schema.org](https://schema.org/identifier), and one from [WikiData](https://www.wikidata.org/wiki/Q93868746). When building the model, a selection can be made according to the needs.
 
-Important note: you should always give a context when building a model (you can think of it as a "[namespace](https://en.wikipedia.org/wiki/Namespace)" like in programming), which allows you to say which definition you are using!
+Important note: you should always give a context when building a model (you can think of it as a "[namespace](https://en.wikipedia.org/wiki/Namespace)" like in programming), which allows you to say which definition you are using.
 
-[^1]: https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source
+#### Collapsing path
 
-balbalbala
+If an element is not useful for a Model and can be safely ignored, then it is possible to put "N/A" in place of a URI. This will indicate in the Model that the explored node is not useful and/or not used.
+
+> In Twitter, the files are created so that some contain lists which contain objects which contain lists (etc.), but only the last path is actually useful. Thus, it is not useful to tag each intermediate step as "list" or as "dict", and one can tag them as "N/A".
+
+### 
