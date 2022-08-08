@@ -84,6 +84,8 @@ In particular, when a field proposes to put a date, we expressly ask to indicate
 
 > 📓 Note: There is the [FoundRegex](https://hestiaai.github.io/Argonodes/modules/appliers.html#argonodes.appliers.FoundRegex), handy for assisting in the detection of regexes in the exploration phase.
 
+> 📓 Note: [regex101](https://regex101.com/) and [Regex Generator](https://regex-generator.olafneumann.org/) are pretty cool tools to help with regexes - use them!
+
 ### Unique, Default, Choices
 
 These fields are particular in the sense that it is possible to prove them false with a [counterexample](https://en.wikipedia.org/wiki/Counterexample), but it is difficult to prove them right with a generality. Therefore, they should be added with caution, only when there are enough data points, and otherwise put "none".
