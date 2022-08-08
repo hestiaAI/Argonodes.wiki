@@ -1,8 +1,14 @@
-This page aims to explain the steps to perform semantic addition on data.
+> This methodology assumes a preliminary knowledge of the tool and the terms.
 
-This methodology assumes a preliminary knowledge of the tool and the terms.
+One of the recurring questions regarding the addition of data semantics is the granularity used. The problem is, at what point do you want to specify what the data is.
 
-## Reminder of the available fields
+For example, if you take a Twitter user ID, how do you define it? As a [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552)? As a [numeric ID](https://www.wikidata.org/wiki/Q93868746)? As an [identifier](https://www.wikidata.org/wiki/Q853614)? As an [int](https://www.wikidata.org/wiki/Q729138)?
+
+Basically, you can always use an arbitrary granularity, but it will strongly depend on the uses, the context, and the precision required. Moreover, changing the precision in the middle of the process is likely to be very counter-productive.
+
+## General information
+
+### Reminder of the available fields
 
 As a reminder, the fields to be filled in are the following:
 * `descriptiveType` (URL/URI): The semantic link of the value type description.
@@ -17,10 +23,35 @@ As a reminder, the fields to be filled in are the following:
 * If a field is not yet known (e.g. not yet filled), the word "none" must be set.
 * If a field cannot be used (e.g. by relevant), the word "N/A" should be used.
 
-## Semantic sources
+### Semantic sources
 
 The semantic sources to use are, in this order
 * [Schema.org](https://schema.org/): En général utilisé pour ajouter de la sémantique de haut-niveau.
 * [Wikidata](https://www.wikidata.org/): En général utilisé pour ajouter de la sémantique avec une granularité plus fine.
 * [Custom Argonodes](https://github.com/hestiaAI/Argonodes/wiki/): Si aucune sémantique suffisante n'existe, il faut en créer sur le Wiki (cf. ).
+
+## Workflow
+
+To begin with, it is recommended to start by exploring the surface of the file(s) to be completed with semantics, to visualise the whole and to have a vague idea of the work to be done. In particular, some datasets contain "meta fields" that are actually redundant, and so time can be saved by not adding the same semantics twice.
+
+we wish to define granularity as the highest possible level of precision, outside the basic type, by privileging already existing semantics - to facilitate interoperability. Semantics are chosen as narrowly as possible, in the idea that it is possible to go up the ontology hierarchy if the concept is too narrow for the purpose, but the reverse is not true.
+
+> Taking the example of the Twitter user ID, the lowest level of granularity is "int" (because it is an integer), and the highest level is [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552).
+
+### Absence of a higher level
+
+If, when adding semantics, a higher level is not available, it is left to the person making the addition to judge whether it is necessary to create [^1] a new one, or not.
+
+> If we take the Twitter user ID example again, and assume that [Twitter user numeric ID](https://www.wikidata.org/wiki/Property:P6552) does not exist, it is not necessarily useful to have the extra information of "this is a Twitter ID specifically" - the level directly below, namely [numeric ID](https://www.wikidata.org/wiki/Q93868746), should suffice in most cases.
+
+### Definition not compatible in a given context
+
+If, when adding semantics, a definition does not match the need, one should first look in other places for a corresponding definition, otherwise, it is left to the person making the addition to judge whether it is necessary to create[^1] a new one, or not.
+
+> Again with the Twitter user ID example, there are two identifier definitions, one from [Schema.org](https://schema.org/identifier), and one from [WikiData](https://www.wikidata.org/wiki/Q93868746). When building the model, a selection can be made according to the needs.
+
+Important note: you should always give a context when building a model (you can think of it as a "[namespace](https://en.wikipedia.org/wiki/Namespace)" like in programming), which allows you to say which definition you are using!
+
+[^1]: https://github.com/hestiaAI/Argonodes/wiki/Template%3AData-source
+
 
